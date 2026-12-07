@@ -114,6 +114,7 @@
     $('#home-count').textContent = `${count} of 6 subjects complete`;
     $('#home-segments').innerHTML = subjects.map(s => `<span class="${progress[s.id]?.completed ? 'filled' : ''}"></span>`).join('');
     $('#progress-title').textContent = count === 6 ? 'All six complete!' : 'Your progress';
+    $('#footer-log').innerHTML = `${count === subjects.length ? 'View certificate' : 'View badges'} ${icon('arrow_forward')}`;
     $('#subject-grid').innerHTML = subjects.map(subject => {
       const record = progress[subject.id];
       const status = record?.completed ? `${icon('check_circle')} Complete` : record ? `Step ${record.step + 1} of 3` : '';
@@ -136,13 +137,13 @@
       activeStep = record.completed ? 0 : record.step;
       homeView.hidden = true;
       lessonView.hidden = false;
-      document.title = `${subject.name} — Space for Everyone`;
+      document.title = `${subject.name} — subjects relate to space`;
       renderLesson();
     } else {
       activeSubject = null;
       homeView.hidden = false;
       lessonView.hidden = true;
-      document.title = 'Space for Everyone';
+      document.title = 'subjects relate to space';
       renderHome();
       if (location.hash === '#subjects') $('#subjects').scrollIntoView({ block: 'start' });
       else window.scrollTo({ top: 0 });
@@ -371,13 +372,103 @@
     });
   }
 
+  function rewardCard(unlocked) {
+    if (!unlocked) return '<section class="reward-locked"><h3>Final reward</h3><p>Your Space Explorer certificate unlocks when all six subjects are complete.</p></section>';
+    return `<section class="reward-card"><div class="reward-seal">${icon('star')}</div><h3>Space Explorer</h3><p>You earned this certificate by finishing all six lessons and activities.</p><button class="button primary" type="button" data-download-certificate>Download certificate</button><p class="reward-status" role="status" aria-live="polite"></p></section>`;
+  }
+
+  // Draw the reward locally. The downloaded PNG needs no fonts or internet connection.
+  async function downloadCertificate(event) {
+    if (completedCount() !== subjects.length) return;
+    const button = event.currentTarget;
+    const status = $('.reward-status', button.closest('.reward-card'));
+    button.disabled = true;
+    status.textContent = 'Preparing your certificate…';
+    try {
+      await document.fonts.ready;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 1120;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas is unavailable.');
+      ctx.fillStyle = '#faf8f1';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#c3a862';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(40, 40, 1520, 1040);
+      ctx.strokeStyle = '#dedfd2';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(56, 56, 1488, 1008);
+      const text = (value, x, y, font, colour = '#253e33') => {
+        ctx.font = font;
+        ctx.fillStyle = colour;
+        ctx.fillText(value, x, y);
+      };
+      ctx.textAlign = 'center';
+      text('SPACE FOR EVERYONE', 800, 135, '800 26px "Nunito Sans", sans-serif');
+      ctx.beginPath();
+      ctx.arc(800, 275, 88, 0, Math.PI * 2);
+      ctx.fillStyle = '#f3dda0';
+      ctx.fill();
+      ctx.strokeStyle = '#c3a862';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let point = 0; point < 10; point++) {
+        const angle = -Math.PI / 2 + point * Math.PI / 5;
+        const radius = point % 2 === 0 ? 49 : 23;
+        const x = 800 + Math.cos(angle) * radius;
+        const y = 275 + Math.sin(angle) * radius;
+        if (point === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#705315';
+      ctx.fill();
+      text('Space Explorer', 800, 490, '600 100px Fredoka, sans-serif');
+      text('Certificate of completion', 800, 557, '800 34px "Nunito Sans", sans-serif', '#705315');
+      text('You completed all six lessons and activities.', 800, 636, '400 30px "Nunito Sans", sans-serif', '#62695d');
+      subjects.forEach((subject, index) => {
+        const x = index % 2 === 0 ? 450 : 1150;
+        const y = 735 + Math.floor(index / 2) * 72;
+        ctx.fillStyle = subject.tint;
+        ctx.fillRect(x - 302, y - 38, 604, 56);
+        text(subject.name, x, y, '800 28px "Nunito Sans", sans-serif', subject.tone);
+      });
+      text('6 subjects completed · 6 badges earned', 800, 994, '800 25px "Nunito Sans", sans-serif');
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('Could not create the certificate.');
+      // Progress might have been reset while the image was being prepared.
+      if (completedCount() !== subjects.length || !button.isConnected) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'space-explorer-certificate.png';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+      status.textContent = 'Certificate download started. You can keep or print the image.';
+    } catch {
+      status.textContent = 'The certificate could not be downloaded. Please try again.';
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function bindCertificate(root) {
+    $('[data-download-certificate]', root)?.addEventListener('click', downloadCertificate);
+  }
+
   function finishSubject() {
     const subject = activeSubject;
     recordFor(subject.id).completed = true;
     saveProgress();
     renderHome();
     const count = completedCount();
-    lessonView.innerHTML = `<a class="back-link" href="#subjects">${icon('arrow_back')} All subjects</a><div class="completion-panel"><div class="completion-badge">${subjectSymbol(subject)}</div><p class="eyebrow">${count} OF 6 BADGES EARNED</p><h2 id="lesson-title" tabindex="-1">${count === 6 ? 'All six subjects complete!' : `${subject.name} complete!`}</h2><p>${subject.takeaway}</p><div class="button-row"><a class="button ${count === 6 ? 'secondary' : 'primary'}" href="#subjects">${count === 6 ? 'Explore again' : 'Choose another subject'} ${icon('arrow_forward')}</a><button class="button ${count === 6 ? 'primary' : 'secondary'}" id="completion-log" type="button">View my badges ${icon('flag')}</button></div></div>`;
+    const allComplete = count === subjects.length;
+    lessonView.innerHTML = `<a class="back-link" href="#subjects">${icon('arrow_back')} All subjects</a><div class="completion-panel">${allComplete ? '' : `<div class="completion-badge">${subjectSymbol(subject)}</div>`}<p class="eyebrow">${count} OF 6 BADGES EARNED</p><h2 id="lesson-title" tabindex="-1">${allComplete ? 'All six subjects complete!' : `${subject.name} complete!`}</h2>${allComplete ? rewardCard(true) : `<p>${subject.takeaway}</p>`}<div class="button-row"><a class="button ${allComplete ? 'secondary' : 'primary'}" href="#subjects">${allComplete ? 'Explore again' : 'Choose another subject'} ${icon('arrow_forward')}</a><button class="button secondary" id="completion-log" type="button">View my badges ${icon('flag')}</button></div></div>`;
+    bindCertificate(lessonView);
     $('#completion-log').addEventListener('click', openLog);
     $('#lesson-title').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -394,6 +485,8 @@
       dialog.close();
       if (location.hash === link.getAttribute('href')) route();
     }));
+    $('#log-reward').innerHTML = rewardCard(count === subjects.length);
+    bindCertificate($('#log-reward'));
     $('#reset-confirm').hidden = true;
     if (!dialog.open) dialog.showModal();
   }

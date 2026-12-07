@@ -276,6 +276,17 @@ body:has(dialog[open]) { overflow: hidden; }
 .log-badge .icon { color: #697560; }
 .log-badge.earned { background: var(--tint); border-color: var(--tone); }
 .log-badge.earned .icon { color: var(--tone); }
+.reward-card { margin-top: 24px; padding: 26px 20px; border: 1px solid #c3a862; border-radius: 16px; background: #fcf3d9; text-align: center; }
+.reward-seal { display: grid; place-items: center; width: 66px; height: 66px; margin: 0 auto 14px; border: 1px solid #c3a862; border-radius: 50%; background: #f3dda0; color: #705315; }
+.reward-seal .icon { font-size: 36px; }
+.reward-card h3 { font-size: 29px; }
+.reward-card p { margin-top: 10px; color: #655b3b; font-size: 14px; }
+.reward-card .button { margin-top: 18px; max-width: 100%; }
+.reward-card .reward-status { font-size: 12px; }
+.reward-status:empty { margin: 0; }
+.reward-locked { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.reward-locked h3 { font-size: 20px; }
+.reward-locked p { margin-top: 6px; color: var(--muted); font-size: 13px; }
 #reset-progress { font-size: 12px; }
 .reset-confirm { padding: 15px; margin-top: 8px; border-radius: 10px; background: #f5e6dc; font-size: 14px; }
 .reset-confirm .button-row { margin-top: 14px; }
