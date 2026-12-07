@@ -1,0 +1,29 @@
+SPACE FOR EVERYONE — ASSET CREDITS
+
+All assets are bundled locally. No runtime font, image, or library requests are required.
+
+PHOTO
+Buzz Aldrin on the lunar surface, Apollo 11, July 1969.
+NASA image AS11-40-5903. Photographer: Neil Armstrong.
+Source: https://images.nasa.gov/details/as11-40-5903
+Downloaded medium JPEG from: https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~medium.jpg
+NASA media usage guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
+NASA imagery is generally not subject to US copyright. NASA does not endorse this educational project.
+
+FREDOKA FONT
+Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One).
+Bundled as fredoka-semibold.ttf, downloaded from Google Fonts.
+Licensed under the SIL Open Font License, Version 1.1. Full license: OFL.txt in this folder.
+
+NUNITO SANS FONT
+Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans).
+Bundled as nunito-sans-regular.ttf and nunito-sans-bold.ttf, downloaded from Google Fonts.
+Licensed under the SIL Open Font License, Version 1.1. Full license: OFL.txt in this folder.
+
+MATERIAL SYMBOLS ROUNDED
+Copyright 2026 Google LLC. All Rights Reserved.
+Bundled as material-symbols.ttf, a Google Fonts subset of Material Symbols Rounded.
+Licensed under the Apache License, Version 2.0. Full license: APACHE-2.0.txt in this folder.
+Source and licensing information: https://developers.google.com/fonts/docs/material_symbols
+
+The art activity uses invented readings. Its practice grid is not a telescope image.

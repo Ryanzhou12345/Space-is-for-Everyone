@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf8f1">
+  <meta name="description" content="Six school subjects, short space lessons, and hands-on activities for curious kids.">
+  <title>Space for Everyone</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='18' width='64' height='64' fill='%23ef704d'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23fff8e8'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='8' transform='rotate(-30 32 32)' fill='none' stroke='%23222c29' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fredoka-semibold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#home" aria-label="Space for Everyone home">
+        <span class="brand-mark" aria-hidden="true"><span class="icon">public</span></span>
+        <span>space for<br>everyone<span class="brand-dot">.</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-subjects" href="#subjects">Subjects</a>
+        <button class="log-button" id="open-log" type="button"><span class="icon" aria-hidden="true">flag</span> My progress <span class="log-count" id="header-count">0/6</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="home-view">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">SPACE FOR EVERYONE</p>
+          <h1 id="hero-title">Space needs<br> <span class="accent-word">what you know.</span></h1>
+          <p class="hero-description">Every school subject helps a space mission.<br> There’s more to it than rocket science.</p>
+          <a class="button primary" href="#subjects">Explore the subjects <span class="icon" aria-hidden="true">arrow_forward</span></a>
+          <p class="hero-note">Six subjects, with a small activity in each.</p>
+        </div>
+        <figure class="hero-photo">
+          <div class="photo-shape"><img src="assets/moon-walk.jpg" width="1280" height="1249" alt="Buzz Aldrin on the Moon during Apollo 11." fetchpriority="high"></div>
+          <figcaption>Buzz Aldrin on the Moon, 1969. Photo: NASA.</figcaption>
+        </figure>
+      </section>
+
+      <section class="subjects-section wrap" id="subjects" aria-labelledby="subjects-title">
+        <div class="section-heading">
+          <h2 id="subjects-title">The six subjects</h2>
+          <p>Three short steps in each lesson.</p>
+        </div>
+        <div class="subject-grid" id="subject-grid"></div>
+        <noscript><p class="noscript-note">Please enable JavaScript to use the lessons and activities.</p></noscript>
+      </section>
+
+      <section class="progress-strip wrap" aria-labelledby="progress-title">
+        <div class="progress-copy"><span class="icon" aria-hidden="true">flag</span><h2 id="progress-title">Your progress</h2></div>
+        <div class="overall-progress"><span id="home-count">0 of 6 subjects complete</span><div class="progress-segments" id="home-segments" aria-hidden="true"></div></div>
+        <button class="text-button" id="footer-log" type="button">View badges <span class="icon" aria-hidden="true">arrow_forward</span></button>
+      </section>
+    </div>
+    <section class="lesson-view wrap" id="lesson-view" aria-labelledby="lesson-title" hidden></section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p id="storage-note">Progress saves in this browser. No account needed.</p>
+    <a href="assets/licenses.txt">Photo &amp; font credits</a>
+  </footer>
+
+  <dialog id="mission-dialog" aria-labelledby="log-title">
+    <div class="dialog-heading"><h2 id="log-title">My progress</h2><button class="icon-button" id="close-log" type="button" aria-label="Close progress"><span class="icon" aria-hidden="true">close</span></button></div>
+    <p id="log-summary"></p><div id="log-badges" class="log-badges"></div>
+    <p class="small-note" id="log-storage-note">Saved in this browser on this device.</p>
+    <button class="text-button" id="reset-progress" type="button">Reset progress</button>
+    <div class="reset-confirm" id="reset-confirm" hidden><p>Remove all badges and saved lesson steps?</p><div class="button-row"><button class="button danger" id="confirm-reset" type="button">Reset progress</button><button class="button secondary" id="cancel-reset" type="button">Keep progress</button></div></div>
+  </dialog>
+</body>
+</html>
